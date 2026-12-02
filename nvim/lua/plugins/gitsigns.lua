@@ -56,6 +56,9 @@ return {
             row = 0,
             col = 1
          },
+         on_attach = function(bufnr)
+            vim.keymap.set('n', '<C-g>', require('gitsigns').preview_hunk, { buffer = bufnr, desc = 'Preview hunk' })
+         end,
       })
    end,
 }
