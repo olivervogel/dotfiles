@@ -57,7 +57,10 @@ return {
             col = 1
          },
          on_attach = function(bufnr)
-            vim.keymap.set('n', '<C-g>', require('gitsigns').preview_hunk, { buffer = bufnr, desc = 'Preview hunk' })
+            vim.keymap.set('n', '<leader>gp', require('gitsigns').preview_hunk, { buffer = bufnr, desc = 'Preview hunk' })
+            vim.keymap.set('n', '<leader>gj', require('gitsigns').next_hunk, { buffer = bufnr, desc = 'Next hunk' })
+            vim.keymap.set('n', '<leader>gk', require('gitsigns').prev_hunk, { buffer = bufnr, desc = 'Previous hunk' })
+            vim.keymap.set('n', '<leader>gr', require('gitsigns').reset_hunk, { buffer = bufnr, desc = 'Reset hunk' })
          end,
       })
    end,
